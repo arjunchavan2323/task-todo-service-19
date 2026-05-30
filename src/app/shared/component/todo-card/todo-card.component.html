@@ -1,0 +1,20 @@
+<ul class="list-group" *ngIf="TodoArr.length >0; else notos">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of TodoArr; TrackBy : trackbytodo">
+       <span>{{todo.task}}</span>
+       <div>
+        <button mat-mini-fab color="primary" class="mr-1" (click)="oneditbtn(todo)">
+            <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-mini-fab color="warn" (click)="ondelete(todo.id)">
+            <mat-icon>delete</mat-icon>
+        </button>
+       </div>
+    </li>
+</ul>
+
+
+<ng-template #notos>
+    <p class="alert alert-info">
+        Plz enter valid Todo Item !!!
+    </p>
+</ng-template>
